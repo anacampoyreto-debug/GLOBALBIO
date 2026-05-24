@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>INDEX FINAL GLOBAL - Medioambiente</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#eef7fb;
+margin:0;
+color:#1f2937;
+}
+header{
+background:#14532d;
+color:white;
+padding:25px;
+text-align:center;
+}
+main{
+max-width:1200px;
+margin:auto;
+padding:24px;
+}
+.card{
+background:white;
+padding:22px;
+margin-bottom:22px;
+border-radius:18px;
+box-shadow:0 4px 14px rgba(0,0,0,.08);
+border-left:8px solid #22c55e;
+}
+.orange{border-left-color:#f59e0b;}
+.red{border-left-color:#ef4444;}
+.blue{border-left-color:#3b82f6;}
+h2{
+margin-top:0;
+color:#17456b;
+}
+textarea,input,select{
+width:100%;
+box-sizing:border-box;
+padding:11px;
+border-radius:10px;
+border:1px solid #cbd5e1;
+margin-top:8px;
+margin-bottom:10px;
+font-size:15px;
+}
+textarea{min-height:90px;}
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px 16px;
+border-radius:10px;
+font-weight:700;
+cursor:pointer;
+margin-right:8px;
+margin-top:5px;
+}
+.hidden{
+display:none;
+background:#eef6ff;
+padding:12px;
+border-radius:10px;
+margin-top:10px;
+}
+.ok{color:#15803d;font-weight:700;}
+.bad{color:#b91c1c;font-weight:700;}
+.scorebox{
+position:sticky;
+top:0;
+background:#0f172a;
+color:white;
+padding:14px;
+border-radius:14px;
+margin-bottom:20px;
+z-index:10;
+}
+.bar{
+width:100%;
+height:24px;
+background:#cbd5e1;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+.fill{
+height:100%;
+width:0%;
+background:#22c55e;
+}
+pre{
+background:#f8fafc;
+padding:14px;
+border-radius:12px;
+white-space:pre-wrap;
+}
+</style>
+
+<script>
+let score=0;
+let total=0;
+let done={};
+
+function norm(s){
+return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+}
+
+function show(id){
+document.getElementById(id).style.display='block';
+}
+
+function updateUI(){
+document.getElementById('score').innerText=score+" / "+total;
+
+let pct = total===0 ? 0 : Math.round((score/total)*100);
+document.getElementById('percent').innerText=pct+"%";
+document.getElementById('fill').style.width=pct+"%";
+
+let nivel="🌱 Explorador";
+
+if(pct>=40) nivel="⚡ Aprendiz ecológico";
+if(pct>=70) nivel="🔥 Experto ambiental";
+if(pct>=90) nivel="👑 Maestro del ecosistema";
+
+document.getElementById('level').innerText=nivel;
+}
+
+function check(id,answers,fb){
+
+if(done[id]) return;
+
+total++;
+
+let val = norm(document.getElementById(id).value);
+
+let ok = answers.some(a=>val.includes(norm(a)));
+
+let out=document.getElementById(fb);
+
+if(ok){
+score++;
+out.innerHTML="✅ Correcto";
+out.className="hidden ok";
+}else{
+out.innerHTML="❌ Revisa palabras clave";
+out.className="hidden bad";
+}
+
+out.style.display='block';
+
+done[id]=true;
+
+updateUI();
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>🌍 INDEX FINAL GLOBAL - MEDIOAMBIENTE</h1>
+<p>Entrenamiento inteligente para examen.</p>
+</header>
+
+<main>
+
+<div class="scorebox">
+<h2>🏆 PROGRESO GLOBAL</h2>
+
+<div>Puntuación: <span id="score">0 / 0</span></div>
+<div>Porcentaje: <span id="percent">0%</span></div>
+<div>Nivel: <span id="level">🌱 Explorador</span></div>
+
+<div class="bar">
+<div class="fill" id="fill"></div>
+</div>
+
+</div>
+
+<div class="card blue">
+<h2>1️⃣ Superesquemas</h2>
+
+<pre>
+CAMBIO CLIMÁTICO
+↓
+GEI
+↓
+calentamiento global
+↓
+deshielo
+↓
+subida del nivel del mar
+↓
+pérdida biodiversidad
+</pre>
+
+<textarea id="q1" placeholder="Escribe el esquema desde memoria"></textarea>
+
+<button onclick="check('q1',['gei','deshielo','biodiversidad'],'f1')">COMPROBAR</button>
+<button onclick="show('r1')">MOSTRAR</button>
+
+<div id="f1" class="hidden"></div>
+
+<div id="r1" class="hidden">
+✅ GEI → calentamiento → deshielo → subida mar → biodiversidad
+</div>
+
+</div>
+
+<div class="card orange">
+<h2>2️⃣ Vocabulario núcleo</h2>
+
+<p>GEI →</p>
+<input id="q2">
+<button onclick="check('q2',['gases','calor'],'f2')">COMPROBAR</button>
+<div id="f2" class="hidden"></div>
+
+<p>RSU →</p>
+<input id="q3">
+<button onclick="check('q3',['residuos solidos urbanos'],'f3')">COMPROBAR</button>
+<div id="f3" class="hidden"></div>
+
+<p>Huella ecológica →</p>
+<input id="q4">
+<button onclick="check('q4',['impacto','consumo'],'f4')">COMPROBAR</button>
+<div id="f4" class="hidden"></div>
+
+</div>
+
+<div class="card red">
+<h2>3️⃣ Verdadero o falso</h2>
+
+<p>Las energías renovables se agotan rápidamente.</p>
+<select id="q5">
+<option>Selecciona...</option>
+<option>Verdadero</option>
+<option>Falso</option>
+</select>
+
+<button onclick="check('q5',['falso'],'f5')">COMPROBAR</button>
+<div id="f5" class="hidden"></div>
+
+<p>Los GEI retienen calor.</p>
+<select id="q6">
+<option>Selecciona...</option>
+<option>Verdadero</option>
+<option>Falso</option>
+</select>
+
+<button onclick="check('q6',['verdadero'],'f6')">COMPROBAR</button>
+<div id="f6" class="hidden"></div>
+
+<p>El vidrio va al contenedor verde.</p>
+<select id="q7">
+<option>Selecciona...</option>
+<option>Verdadero</option>
+<option>Falso</option>
+</select>
+
+<button onclick="check('q7',['verdadero'],'f7')">COMPROBAR</button>
+<div id="f7" class="hidden"></div>
+
+</div>
+
+<div class="card blue">
+<h2>4️⃣ Clasificaciones</h2>
+
+<p>Clasifica: solar</p>
+
+<select id="q8">
+<option>Selecciona...</option>
+<option>Renovable</option>
+<option>No renovable</option>
+</select>
+
+<button onclick="check('q8',['renovable'],'f8')">COMPROBAR</button>
+<div id="f8" class="hidden"></div>
+
+<p>Clasifica: petróleo</p>
+
+<select id="q9">
+<option>Selecciona...</option>
+<option>Renovable</option>
+<option>No renovable</option>
+</select>
+
+<button onclick="check('q9',['no renovable'],'f9')">COMPROBAR</button>
+<div id="f9" class="hidden"></div>
+
+</div>
+
+<div class="card orange">
+<h2>5️⃣ Gestión de residuos</h2>
+
+<pre>
+🗑️ preselección
+🚛 transporte
+🏭 tratamiento
+♻️ reciclaje
+</pre>
+
+<textarea id="q10" placeholder="Explica el recorrido de una botella"></textarea>
+
+<button onclick="check('q10',['contenedor','camion','tratamiento','reciclaje'],'f10')">COMPROBAR</button>
+
+<div id="f10" class="hidden"></div>
+
+</div>
+
+<div class="card red">
+<h2>6️⃣ Detecta el error</h2>
+
+<p>“Todos los residuos pueden ir al mismo contenedor.”</p>
+
+<textarea id="q11"></textarea>
+
+<button onclick="check('q11',['separar','contenedores'],'f11')">COMPROBAR</button>
+
+<div id="f11" class="hidden"></div>
+
+</div>
+
+<div class="card blue">
+<h2>7️⃣ Interpretación de gráfico</h2>
+
+<p>¿Qué energía contaminante aparece mucho en los gráficos del tema?</p>
+
+<textarea id="q12"></textarea>
+
+<button onclick="check('q12',['carbon','petroleo','gas natural'],'f12')">COMPROBAR</button>
+
+<div id="f12" class="hidden"></div>
+
+</div>
+
+<div class="card orange">
+<h2>8️⃣ Ejemplos prácticos</h2>
+
+<p>¿Dónde tirarías una pila?</p>
+
+<textarea id="q13"></textarea>
+
+<button onclick="check('q13',['punto limpio'],'f13')">COMPROBAR</button>
+
+<div id="f13" class="hidden"></div>
+
+<p>¿Qué energía usarías para contaminar menos?</p>
+
+<textarea id="q14"></textarea>
+
+<button onclick="check('q14',['solar','eolica','renovable'],'f14')">COMPROBAR</button>
+
+<div id="f14" class="hidden"></div>
+
+</div>
+
+<div class="card red">
+<h2>9️⃣ Mini examen global</h2>
+
+<p>¿Qué son los impactos ambientales?</p>
+
+<textarea id="q15"></textarea>
+
+<button onclick="check('q15',['modificaciones','medioambiente','actividad humana'],'f15')">COMPROBAR</button>
+
+<div id="f15" class="hidden"></div>
+
+<p>¿Qué es el desarrollo sostenible?</p>
+
+<textarea id="q16"></textarea>
+
+<button onclick="check('q16',['necesidades','futuras generaciones'],'f16')">COMPROBAR</button>
+
+<div id="f16" class="hidden"></div>
+
+<p>Escribe 2 causas de pérdida de biodiversidad.</p>
+
+<textarea id="q17"></textarea>
+
+<button onclick="check('q17',['contaminacion','cambio climatico','habitats','sobreexplotacion'],'f17')">COMPROBAR</button>
+
+<div id="f17" class="hidden"></div>
+
+</div>
+
+<div class="card green">
+<h2>🔟 Feedback final</h2>
+
+<p>Fortalezas:</p>
+<textarea placeholder="¿Qué se te da mejor?"></textarea>
+
+<p>Debes repasar:</p>
+<textarea placeholder="¿Qué necesitas mejorar?"></textarea>
+
+</div>
+
+</main>
+
+</body>
+</html>
